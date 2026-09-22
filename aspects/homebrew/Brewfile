@@ -35,7 +35,6 @@ brew "shellcheck"
 brew "stylua"
 
 # JS runtimes / managers
-brew "volta"
 brew "oven-sh/bun/bun"
 
 # GPG (commit signing)
