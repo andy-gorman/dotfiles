@@ -36,6 +36,7 @@ brew "stylua"
 
 # JS runtimes / managers
 brew "oven-sh/bun/bun"
+brew "fnm"
 
 # GPG (commit signing)
 brew "gnupg"

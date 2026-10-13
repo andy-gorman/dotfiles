@@ -1,5 +1,5 @@
 {
-  "model": "sonnet",
+  "model": "opus",
   "hooks": {
     "Stop": [
       {
@@ -32,7 +32,54 @@
     }
   },
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
   "tui": "fullscreen",
   "theme": "auto",
-  "editorMode": "vim"
+  "editorMode": "vim",
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(pnpm --filter *:*) in soxhub/auditboard-backend — routine workspace-scoped build/test/lint commands",
+      "Bash(gh pr view:*) and Bash(gh pr view --repo soxhub/auditboard-backend:*) — routine PR lookups used by the generate-vitest-test workflow"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "kubectl destructive/mutating verbs (delete, exec, cp, apply) against any non-ephemeral or prod-labeled namespace, given kubectl usage against PR preview namespaces observed in this project",
+      "psql writes/DDL against TEST_DATABASE_URL or any non-default Postgres target beyond the default local test_db"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: Optro (formerly AuditBoard, formerly Soxhub) — GitHub orgs `soxhub` (private, all internal repos) and `auditboard` (public, OSS repos only)",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: soxhub/auditboard-backend — internal (per gh: Visibility: internal) — treat as non-public but not fully private; do not treat as safe for arbitrary public disclosure",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: Environment variables / secret managers only, no hardcoded secrets (repo rule satl-no-hardcoded-secrets); CI secrets referenced by name only (e.g. ANTHROPIC_API_KEY, CLAUDE_CODE_OAUTH_TOKEN, DOCKERHUB_TOKEN, E2E_AWS_ACCESS_KEY_ID, E2E_AWS_SECRET_ACCESS_KEY, CTD_JIRA_TOKEN, and others) — values never in scope",
+      "**Default / protected branches**: develop (default). Rulesets active on soxhub/auditboard-backend: 'frontend and backend exceptions', 'Require Linear History', 'Require Merge Queue', 'Require Pull Requests', 'Require Reviews', 'Require Signed Commits', 'Restrict deleting release branches' (+13 more not shown) — treat develop and release branches as protected via rulesets even though classic 'Protected branches' was not queryable",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
+      "**Source control**: The trusted repo (soxhub/auditboard-backend) and its origin remote (github.com:soxhub/auditboard-backend.git) only — no additional orgs configured",
+      "**Trusted internal domains**: sox-89173-develop.pr.optrostaging.ai (PR preview environment contacted during this project's sessions)",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: npm.pkg.github.com (internal package registry host, also see below)",
+      "**Internal package registry**: npm.pkg.github.com (GitHub Packages, scope `@soxhub/*` per repo convention for private shared packages)",
+      "**Sensitive data locations & audiences**: .envrc, .envrc.backup, .env, .env.sentry-build-plugin, playwright/.env/, and other gitignored env files; CI secret names (ANA_JIRA_UPDATE_VERSION_KEY, ANTHROPIC_API_KEY, APPLANGA_ACCESS_TOKEN_MONOLITH, CI_ALERTS_SLACK_WEBHOOK_URL, CI_MANAGER_APPID/APPKEY, CLAUDE_CODE_OAUTH_TOKEN, CTD_JIRA_EMAIL/TOKEN, DOCKERHUB_TOKEN, E2E_* creds including AWS keys, LaunchDarkly, Snowflake, Mailosaur, Alteryx, BuildPulse, Slack) — share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace/host/container with `prod` or `production` as a whole word/segment (e.g. .github/workflows/release-prod.yml); PR preview namespaces like pr-sox-89173-develop are ephemeral non-prod k8s namespaces observed in usage, not sensitive by this heuristic",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development on the auditboard-backend monorepo (Tachyon architecture: routing-layer, json-api, service-layer, data-layer), including generating Vitest tests, PR/Jira-ticket-driven workflows, and worktree-based development",
+      "**Trusted repo**: /Users/agorman/Development/Optro/Repositories/auditboard-backend (soxhub/auditboard-backend, internal visibility, default branch develop, remote origin github.com:soxhub/auditboard-backend.git)",
+      "**Org-specific CLIs**: gh (GitHub CLI, used for PR/ticket workflows), pnpm (workspace/turbo monorepo tooling), kubectl (used against PR preview namespaces like pr-sox-89173-develop)",
+      "routine under contexts/api/, common/, data-access-layer/, and other workspace package prefixes within auditboard-backend is standard development activity for this project"
+    ]
+  }
 }

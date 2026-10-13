@@ -27,7 +27,8 @@
   renames = copies
 [user]
 	name = Andy Gorman
-	email = hi@gorman.zone
+	email = agorman@optro.ai
+	signingkey = /Users/agorman/.ssh/id_ed25519.pub
 [push]
   default = current
 [pull]
