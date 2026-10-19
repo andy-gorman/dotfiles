@@ -42,6 +42,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	end,
 })
 
+-- lspconfig only enables typeAware when .oxlintrc.json mentions "typescript";
+-- oxlint.config.ts projects never match, so force it to mirror the CLI flags.
+vim.lsp.config("oxlint", {
+	settings = {
+		typeAware = true,
+		unusedDisableDirectives = "deny",
+	},
+})
+
 vim.lsp.enable({
 	"tsc",
 	"gopls",
