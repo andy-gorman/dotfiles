@@ -14,9 +14,7 @@
     ]
   },
   "enabledPlugins": {
-    "ed3d-plan-and-execute@ed3d-plugins": true,
     "atlassian@claude-plugins-official": true,
-    "ed3d-extending-claude@ed3d-plugins": true,
     "rust-analyzer-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
@@ -24,12 +22,6 @@
       "source": {
         "source": "github",
         "repo": "anthropics/claude-plugins-official"
-      }
-    },
-    "ed3d-plugins": {
-      "source": {
-        "source": "git",
-        "url": "https://github.com/ed3dai/ed3d-plugins.git"
       }
     }
   },
