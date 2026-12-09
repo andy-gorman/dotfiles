@@ -9,6 +9,10 @@ vim.api.nvim_create_autocmd("FileType", {
 	pattern = languages,
 	callback = function()
 		vim.treesitter.start()
+		-- Rust keeps the built-in GetRustIndent(), which matches rustfmt better.
+		if vim.bo.filetype ~= "rust" then
+			vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+		end
 		vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
 		vim.wo[0][0].foldmethod = "expr"
 	end,
