@@ -10,15 +10,3 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 mkdir -p "${HOME}/.config"
 
 ln -sf "$(pwd)/.config/nvim" "${HOME}/.config/"
-
-# Plugins used to be vendored as git submodules under .config/nvim/pack/. They're
-# now managed by vim.pack (see init.lua), which installs them under
-# ~/.local/share/nvim/site/pack/core/. When a machine pulls the commit that
-# removed the submodules, git leaves their checkouts behind, and Neovim would
-# load those stale copies alongside the vim.pack ones. Only remove the
-# directory if nothing in it is tracked, so this can't delete real work.
-legacy_pack="$(pwd)/.config/nvim/pack"
-if [[ -d "${legacy_pack}" ]] && [[ -z "$(git ls-files -- "${legacy_pack}")" ]]; then
-	echo "Removing legacy submodule plugin directory: ${legacy_pack}"
-	rm -rf "${legacy_pack}"
-fi
