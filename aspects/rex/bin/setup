@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Author: Andy Gorman
+
+set -e
+
+pushd "$(dirname "${BASH_SOURCE[0]}")/.." &> /dev/null
+
+echo -e "Creating symlinks for rex\n"
+
+# Note: ~/.bashrc.d must be a real directory (not a symlink); the dotfiles aspect handles that.
+mkdir -p "${HOME}/.bashrc.d"
+ln -sf "$(pwd)/files/.bashrc.d/rex.bash" "${HOME}/.bashrc.d/rex.bash"
+
+echo -e "Symlinks Created\n"
+
+popd &> /dev/null
