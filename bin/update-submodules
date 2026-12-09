@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Author: Andy Gorman
-# shellcheck disable=SC2154  # name, toplevel, sm_path provided by git submodule foreach
+# shellcheck disable=SC2154  # name, toplevel provided by git submodule foreach
 
 set -e
 
@@ -18,28 +18,6 @@ update_submodule() {
 	git remote update --prune
 	git checkout "$BRANCH"
 	git pull --recurse-submodules
-
-	if [[ -d "doc" ]]; then
-		echo "Generating helptags..."
-		# -i NONE disables ShaDa so headless invocation doesn't try to
-		# read/write ~/.local/state/nvim/shada/ (which may not exist yet
-		# on a fresh machine).
-		nvim --headless -u NONE -i NONE -c "helptags doc" -c q
-	fi
-
-	if [[ $sm_path =~ aspects/nvim/.config/nvim/pack/plugins/start/command-t ]]; then
-		echo "Building command-t..."
-		if [[ ! -d "lua/wincent/commandt/lib" ]]; then
-			echo "ERROR: command-t build directory not found: lua/wincent/commandt/lib" >&2
-			return 1
-		fi
-		cd lua/wincent/commandt/lib
-		if ! make; then
-			echo "ERROR: command-t build failed" >&2
-			return 1
-		fi
-		echo "command-t build completed successfully"
-	fi
 }
 
 export -f update_submodule

@@ -53,7 +53,7 @@ aspects/
   git/               # .gitconfig, .global_gitignore, .gitconfig.local template, hooks
   gnupg/             # gpg.conf, gpg-agent.conf
   macos/             # `defaults write` for keyboard, finder, dock, screenshots, etc.
-  nvim/              # ~/.config/nvim (submodule plugins under pack/)
+  nvim/              # ~/.config/nvim (plugins via vim.pack, pinned in nvim-pack-lock.json)
   ssh/               # ~/.ssh/config (multiplexing + keychain, includes ~/.ssh/config.local)
   tmux/              # .tmux.conf, plugins
 ```
@@ -81,3 +81,12 @@ Every script is idempotent. After pulling updates:
 bin/update-submodules   # if submodules moved
 bin/setup               # re-symlink + re-run brew bundle
 ```
+
+## Neovim plugins
+
+Neovim plugins are managed by the built-in [`vim.pack`](https://neovim.io/doc/user/pack.html#vim.pack) (Neovim 0.12+), not submodules. The plugin list lives in `aspects/nvim/.config/nvim/init.lua`, and exact revisions are pinned in `aspects/nvim/.config/nvim/nvim-pack-lock.json`.
+
+- **New plugin or new machine:** nothing to do. On startup, Neovim installs any plugin in the lockfile that isn't on disk yet, at the locked revision.
+- **Updating plugins:** run `:lua vim.pack.update()`, review the changes, `:write` to apply, then commit the lockfile.
+- **Syncing another machine to updated revisions:** after pulling, run `:lua vim.pack.update(nil, { target = "lockfile" })` and `:write`. Unlike new plugins, revision bumps to already-installed plugins aren't applied automatically.
+- **Removing a plugin:** delete it from `vim.pack.add()` in `init.lua`, restart, then `:lua vim.pack.del({ "name" })`.
