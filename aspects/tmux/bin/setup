@@ -13,7 +13,9 @@ ln -sf "$(pwd)/files/.tmux.conf" "${HOME}/.tmux.conf"
 # Ensure ~/.tmux directories exist and symlink contents
 mkdir -p "${HOME}/.tmux/plugins"
 ln -sf "$(pwd)/files/.tmux/hooks.conf" "${HOME}/.tmux/hooks.conf"
-ln -sf "$(pwd)/files/.tmux/plugins/tinted-tmux" "${HOME}/.tmux/plugins/tinted-tmux"
+# -n: don't follow an existing link to a directory; otherwise a re-run creates
+# the link inside the submodule (tinted-tmux/tinted-tmux).
+ln -sfn "$(pwd)/files/.tmux/plugins/tinted-tmux" "${HOME}/.tmux/plugins/tinted-tmux"
 
 # Symlink tmux.bash into ~/.bashrc.d
 # Note: ~/.bashrc.d must be a real directory (not a symlink) for this to work.
