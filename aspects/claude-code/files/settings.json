@@ -15,7 +15,8 @@
   "enabledPlugins": {
     "ed3d-plan-and-execute@ed3d-plugins": true,
     "atlassian@claude-plugins-official": true,
-    "ed3d-extending-claude@ed3d-plugins": true
+    "ed3d-extending-claude@ed3d-plugins": true,
+    "rust-analyzer-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
