@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Author: Andy Gorman
+#
+# Runs after `git switch` / `git checkout` / `git worktree add`. Keeps
+# submodules in step with the checked-out branch, so switching to a branch
+# that adds a submodule doesn't leave an empty directory. See post-merge.
+
+set -e
+
+# $3 is 1 for a branch checkout and 0 for a file checkout (`git checkout -- f`),
+# which can't change submodules.
+if [[ "$3" == "1" ]]; then
+	git submodule update --init --recursive
+fi
