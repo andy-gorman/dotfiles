@@ -1,12 +1,13 @@
 {
   "model": "opus",
   "hooks": {
-    "Stop": [
+    "SessionStart": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "afplay /System/Library/Sounds/Glass.aiff & osascript -e 'display notification \"Claude is waiting for your input\" with title \"Claude Code\"'"
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
           }
         ]
       }
@@ -43,6 +44,7 @@
   "tui": "fullscreen",
   "theme": "auto",
   "editorMode": "vim",
+  "autoCompactEnabled": true,
   "autoMode": {
     "allow": [
       "$defaults",
