@@ -25,7 +25,7 @@ vim.opt.shiftwidth = 2
 vim.opt.expandtab = false
 vim.opt.smartindent = true
 
-vim.opt.fixeol = true -- Dont add <EOL> at end of file
+vim.opt.fixeol = true
 
 -- use mouse
 vim.opt.mouse = "a"
