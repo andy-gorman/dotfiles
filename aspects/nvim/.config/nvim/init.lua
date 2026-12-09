@@ -77,21 +77,10 @@ end, { desc = "Copy absolute filepath" })
 -- AutoCommands
 vim.api.nvim_create_autocmd({ "FocusGained" }, { command = "checktime" })
 
--- Plugins
--- Managed by vim.pack (`:h vim.pack`). Exact revisions live in nvim-pack-lock.json,
--- which is tracked: plugins missing on this machine are installed at the locked
--- revision on startup. To update: `:lua vim.pack.update()`, review, `:write`, commit
--- the lockfile. To sync another machine to the lockfile after pulling:
--- `:lua vim.pack.update(nil, { target = "lockfile" })`.
-
--- Build hooks must be registered before vim.pack.add() so they also run when
--- plugins are installed from the lockfile on a fresh machine.
 vim.api.nvim_create_autocmd("PackChanged", {
 	callback = function(ev)
 		local name, kind = ev.data.spec.name, ev.data.kind
 		if name == "command-t" and (kind == "install" or kind == "update") then
-			-- command-t's Lua frontend needs its C library; build it synchronously
-			-- because it's required immediately below.
 			local result = vim.system({ "make" }, { cwd = ev.data.path .. "/lua/wincent/commandt/lib" }):wait()
 			if result.code ~= 0 then
 				vim.notify("command-t build failed:\n" .. (result.stderr or ""), vim.log.levels.ERROR)
@@ -108,7 +97,6 @@ vim.pack.add({
 	gh("wincent/command-t"),
 	gh("neovim/nvim-lspconfig"),
 	gh("nvim-tree/nvim-tree.lua"),
-	-- after/plugin/nvim-treesitter.lua uses the rewrite's API, which lives on `main`.
 	{ src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
 	gh("tinted-theming/tinted-nvim"),
 	gh("tpope/vim-fugitive"),

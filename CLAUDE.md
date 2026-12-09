@@ -52,8 +52,6 @@ These are intentionally **not** tracked. If you find yourself adding machine-spe
 
 External tooling (base16/tinted themes for the shell and tmux) is vendored via git submodules under `aspects/<aspect>/.../`. See `.gitmodules`. Updates flow through `bin/update-submodules`.
 
-Neovim plugins are **not** submodules: they're managed by `vim.pack` from `aspects/nvim/.config/nvim/init.lua`, with revisions pinned in the tracked `nvim-pack-lock.json` next to it. Don't edit the lockfile by hand; it's written by `vim.pack`. Plugin build steps (e.g. command-t's `make`) belong in the `PackChanged` autocmd in `init.lua`, registered before `vim.pack.add()`.
-
 ## What lives at the repo root
 
 - `bin/bootstrap` — fresh-Mac one-shot.
