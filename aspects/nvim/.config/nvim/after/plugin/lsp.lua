@@ -11,16 +11,17 @@ vim.keymap.set("n", "<Leader>q", vim.diagnostic.setloclist)
 
 vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(args)
-		vim.keymap.set("n", "gD", vim.lsp.buf.declaration)
-		vim.keymap.set("n", "gd", vim.lsp.buf.definition)
-		vim.keymap.set("n", "K", vim.lsp.buf.hover)
-		vim.keymap.set("n", "gi", vim.lsp.buf.implementation)
-		vim.keymap.set("n", "gr", vim.lsp.buf.references)
-		vim.keymap.set("n", "<Leader>ca", vim.lsp.buf.code_action)
-		vim.keymap.set("n", "<Leader>cr", vim.lsp.buf.rename)
+		local opts = { buffer = args.buf }
+		vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
+		vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
+		vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
+		vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
+		vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
+		vim.keymap.set("n", "<Leader>ca", vim.lsp.buf.code_action, opts)
+		vim.keymap.set("n", "<Leader>cr", vim.lsp.buf.rename, opts)
 
 		local client = vim.lsp.get_client_by_id(args.data.client_id)
-		if client and client.name == "oxfmt" then
+		if client and (client.name == "oxfmt" or client.name == "rust_analyzer") then
 			vim.api.nvim_create_autocmd("BufWritePre", {
 				buffer = args.buf,
 				callback = function()
@@ -58,5 +59,5 @@ vim.lsp.enable({
 	"oxfmt",
 	"oxlint",
 	"rust_analyzer",
-	"bash_ls",
+	"bashls",
 })
