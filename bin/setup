@@ -9,6 +9,13 @@ DOTFILES_ROOT="$(dirname "$SCRIPT_DIR")"
 echo "Setting up dotfiles..."
 echo ""
 
+# Use the repo's tracked hooks (.githooks/), which keep submodules checked out
+# after pulls and branch switches. Git never runs hooks from a clone on its
+# own, so each machine has to opt in once; doing it here makes that automatic.
+echo "=== Enabling repo git hooks ==="
+git -C "$DOTFILES_ROOT" config core.hooksPath .githooks
+echo ""
+
 # Run aspect setup scripts
 for aspect_setup in "$DOTFILES_ROOT"/aspects/*/bin/setup; do
     if [[ -x "$aspect_setup" ]]; then

@@ -58,6 +58,7 @@ External tooling (nvim plugins, base16 themes) is vendored via git submodules un
 - `bin/setup` — aspect runner.
 - `bin/format` — stylua + shellcheck.
 - `bin/update-submodules` — submodule pull/update.
+- `.githooks/` — tracked git hooks for this repo (`post-merge`, `post-checkout` run `git submodule update --init --recursive`). Enabled per machine by `bin/setup` via `core.hooksPath`; `bin/format` shellchecks them.
 - `README.md` — user-facing docs.
 - `todo.md` — work-in-progress backlog.
 - `.tmux` and `.zellij-layout.kdl` — project-local session configs for working *in this repo* (consumed by the tmux/zellij wrapper functions in `aspects/dotfiles/files/.bashrc.d/`).

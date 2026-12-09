@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Author: Andy Gorman
+#
+# Runs after `git pull` / `git merge`. Checks out any submodule that is new or
+# has moved, so a submodule added on another machine shows up here without a
+# manual `git submodule update --init`. Enabled by `bin/setup`, which points
+# core.hooksPath at this directory.
+
+set -e
+
+git submodule update --init --recursive

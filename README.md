@@ -75,9 +75,11 @@ The `.gitconfig` likewise includes `~/.gitconfig.local` for per-machine git sett
 
 ## Re-running
 
-Every script is idempotent. After pulling updates:
+Every script is idempotent. Submodules sync themselves: `bin/setup` enables the repo's `.githooks/`, which run `git submodule update --init --recursive` after every pull and branch switch, so a submodule added on another machine gets checked out here automatically. (On a machine set up before the hooks existed, run `bin/setup` once to turn them on.)
+
+After pulling updates:
 
 ```bash
-bin/update-submodules   # if submodules moved
+bin/update-submodules   # bump submodules to their latest upstream commits (then commit)
 bin/setup               # re-symlink + re-run brew bundle
 ```

@@ -23,7 +23,7 @@ while IFS= read -r file; do
 	if [[ "$(head -n1 "$file" 2>/dev/null)" == "#!/usr/bin/env bash" ]]; then
 		scripts+=("$file")
 	fi
-done < <(git ls-files 'bin/*' 'aspects/*/bin/*')
+done < <(git ls-files 'bin/*' 'aspects/*/bin/*' '.githooks/*')
 
 if [[ ${#scripts[@]} -gt 0 ]]; then
 	shellcheck "${scripts[@]}"
