@@ -46,5 +46,6 @@ brew "pinentry-mac"
 cask "font-jetbrains-mono-nerd-font"
 
 # GUI apps
+cask "rex-app"
 cask "docker"
 cask "docker-desktop"

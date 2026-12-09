@@ -56,6 +56,7 @@ aspects/
   nvim/              # ~/.config/nvim 
   ssh/               # ~/.ssh/config (multiplexing + keychain, includes ~/.ssh/config.local)
   tmux/              # .tmux.conf, plugins
+  rex/               # `rx` wrapper (~/.bashrc.d/rex.bash): runs a project's ./.rex layout script (trust-on-first-use), then selects the session in Rex.app
 ```
 
 ## Adding an aspect
