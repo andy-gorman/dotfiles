@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Author: Andy Gorman
 #
-# Installs the Claude Code CLI, symlinks ~/.claude/{CLAUDE.md,settings.json,...}
-# from this aspect, adds marketplaces, and installs enabled plugins.
+# Installs the Claude Code CLI, symlinks ~/.claude/{CLAUDE.md,...} from this
+# aspect, merges files/settings.base.json into a real ~/.claude/settings.json
+# (not a symlink: Claude Code rewrites that file itself), adds marketplaces, and
+# installs enabled plugins.
 #
 # Idempotent: re-running is safe at any phase.
 
@@ -47,7 +49,10 @@ link_into_claude() {
 }
 
 link_into_claude "${ASPECT_DIR}/files/CLAUDE.md" "${CLAUDE_DIR}/CLAUDE.md"
-link_into_claude "${ASPECT_DIR}/files/settings.json" "${CLAUDE_DIR}/settings.json"
+# settings.json is a real, untracked file merged from the tracked base, so
+# Claude Code's own writes (e.g. /model) stay local instead of landing in the
+# repo. Base keys win; local-only keys are kept. Replaces the old symlink.
+"${ASPECT_DIR}/bin/merge-settings" "${ASPECT_DIR}/files/settings.base.json" "${CLAUDE_DIR}/settings.json"
 
 # Shell wrapper that layers an untracked ~/.claude/settings.work.json (work-specific
 # autoMode rules) via --settings. Note: ~/.bashrc.d must be a real directory (the
@@ -87,10 +92,10 @@ if [[ -r "${MARKETPLACES_FILE}" ]]; then
 	done < <(jq -r 'to_entries[] | "\(.key)\t\(.value.source)"' "${MARKETPLACES_FILE}")
 fi
 
-# Drive plugin installs from settings.json `enabledPlugins`. settings.json is
-# the source of truth (it's what Claude Code itself reads), so enabling /
-# disabling via /plugin auto-updates this aspect's tracked file via the symlink.
-SETTINGS_FILE="${ASPECT_DIR}/files/settings.json"
+# Drive plugin installs from the tracked base's `enabledPlugins`. Plugins enabled
+# locally via /plugin only land in ~/.claude/settings.json; to have them installed
+# on every machine, add them to settings.base.json.
+SETTINGS_FILE="${ASPECT_DIR}/files/settings.base.json"
 if [[ -r "${SETTINGS_FILE}" ]]; then
 	echo "Installing enabled plugins..."
 	while IFS= read -r plugin; do

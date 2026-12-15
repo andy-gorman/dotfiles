@@ -22,7 +22,7 @@ aspects/<name>/
 - `set -e` at the top.
 - Idempotent. Re-running a setup must be safe; existing real files get backed up (`.backup.<timestamp>`), existing symlinks get `ln -sf`'d.
 - `shellcheck` clean. CI runs `bin/format` which lints all `*.sh` + bash-shebang scripts under `bin/` and `aspects/*/bin/`.
-- For files Claude/tools write to (e.g. `~/.claude/settings.json`): symlink so writes auto-version into the repo as diffs.
+- For files Claude/tools rewrite wholesale (e.g. `~/.claude/settings.json`, which `/model` etc. overwrite): don't symlink. Track a `*.base.json` and merge it into a real, untracked file (see `aspects/claude-code/bin/merge-settings`), so tool writes stay local. Intentional changes go in the base.
 
 ## Bootstrap flow
 
