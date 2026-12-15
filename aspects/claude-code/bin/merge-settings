@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Author: Andy Gorman
+#
+# Usage: merge-settings BASE DEST
+#
+# Merges the tracked BASE settings into DEST (normally ~/.claude/settings.json),
+# which is a real, untracked file. Keys in BASE win; keys only in DEST (e.g. the
+# model chosen with /model) are preserved. Claude Code rewrites DEST on its own,
+# so keeping it out of the repo means those rewrites can't churn or clobber
+# tracked config.
+#
+# Migrates the old layout: if DEST is a symlink, its current contents are used
+# as the starting point, then the symlink is replaced with a real file.
+#
+# Idempotent: re-running with the same BASE leaves DEST unchanged.
+
+set -e
+
+base="$1"
+dest="$2"
+
+if [[ -z "${base}" || -z "${dest}" ]]; then
+	echo "Usage: merge-settings BASE DEST" >&2
+	exit 2
+fi
+
+if ! command -v jq &> /dev/null; then
+	echo "jq is required to merge Claude settings. Run brew bundle (or brew install jq) and re-run." >&2
+	exit 1
+fi
+
+if ! jq empty "${base}" 2> /dev/null; then
+	echo "Base settings ${base} is missing or not valid JSON." >&2
+	exit 1
+fi
+
+existing='{}'
+# `-e` follows symlinks, so a dangling symlink counts as absent.
+if [[ -e "${dest}" ]]; then
+	if jq empty "${dest}" 2> /dev/null; then
+		existing="$(cat "${dest}")"
+	else
+		backup="${dest}.backup.$(date +%Y%m%d%H%M%S)"
+		cp "${dest}" "${backup}"
+		echo "Existing ${dest} is not valid JSON; copied to ${backup} and starting fresh."
+	fi
+fi
+
+# Write next to DEST so the final mv is an atomic rename on the same filesystem.
+tmp="$(mktemp "${dest}.XXXXXX")"
+trap 'rm -f "${tmp}"' EXIT
+jq -s '.[0] * .[1]' <(printf '%s' "${existing}") "${base}" > "${tmp}"
+
+# Replace a symlink (old layout) rather than writing through it into the repo.
+[[ -L "${dest}" ]] && rm "${dest}"
+mv "${tmp}" "${dest}"
+trap - EXIT

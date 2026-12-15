@@ -48,7 +48,7 @@ bin/
   update-submodules
 aspects/
   homebrew/          # Brewfile + brew bundle wrapper
-  claude-code/       # Claude Code CLI install + ~/.claude/{CLAUDE.md,settings.json} + plugin setup
+  claude-code/       # Claude Code CLI install + ~/.claude/CLAUDE.md + settings.json merged from settings.base.json (real file, not a symlink) + plugin setup
   dotfiles/          # .bashrc, .bash_profile, .bashrc.d/*, .ripgreprc, base16-shell
   git/               # .gitconfig, .global_gitignore, .gitconfig.local template, hooks
   gnupg/             # gpg.conf, gpg-agent.conf
