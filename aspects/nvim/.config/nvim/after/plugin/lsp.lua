@@ -52,6 +52,15 @@ vim.lsp.config("oxlint", {
 	},
 })
 
+-- Run clippy instead of plain `cargo check` for rust-analyzer's on-save diagnostics.
+vim.lsp.config("rust_analyzer", {
+	settings = {
+		["rust-analyzer"] = {
+			check = { command = "clippy" },
+		},
+	},
+})
+
 vim.lsp.enable({
 	"tsc",
 	"gopls",
