@@ -49,6 +49,12 @@ link_into_claude() {
 link_into_claude "${ASPECT_DIR}/files/CLAUDE.md" "${CLAUDE_DIR}/CLAUDE.md"
 link_into_claude "${ASPECT_DIR}/files/settings.json" "${CLAUDE_DIR}/settings.json"
 
+# Shell wrapper that layers an untracked ~/.claude/settings.work.json (work-specific
+# autoMode rules) via --settings. Note: ~/.bashrc.d must be a real directory (the
+# dotfiles aspect handles that).
+mkdir -p "${HOME}/.bashrc.d"
+ln -sf "${ASPECT_DIR}/files/.bashrc.d/claude.bash" "${HOME}/.bashrc.d/claude.bash"
+
 # Optional customization dirs (commands, agents, skills, hooks). Empty today
 # but symlinked-if-present so they Just Work once you add them.
 for subdir in commands agents skills hooks; do
