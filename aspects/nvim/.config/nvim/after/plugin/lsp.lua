@@ -21,6 +21,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		vim.keymap.set("n", "<Leader>cr", vim.lsp.buf.rename, opts)
 
 		local client = vim.lsp.get_client_by_id(args.data.client_id)
+		if client and client:supports_method("textDocument/completion") then
+			vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
+		end
 		if client and (client.name == "oxfmt" or client.name == "rust_analyzer") then
 			vim.api.nvim_create_autocmd("BufWritePre", {
 				buffer = args.buf,
@@ -42,7 +45,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		end
 	end,
 })
-
 -- lspconfig only enables typeAware when .oxlintrc.json mentions "typescript";
 -- oxlint.config.ts projects never match, so force it to mirror the CLI flags.
 vim.lsp.config("oxlint", {

@@ -33,6 +33,7 @@ vim.opt.mouse = "a"
 -- autocomplete options
 vim.opt.wildmode = "longest:full,full"
 vim.opt.wildignore = vim.opt.wildignore + "*/build/*,*/node_modules/*"
+vim.opt.completeopt = { "menu", "menuone", "noinsert", "fuzzy", "popup" }
 
 -- Copy / paste
 vim.opt.clipboard = "unnamed"
@@ -109,5 +110,5 @@ require("wincent.commandt").setup({
 
 -- Diagnostic
 vim.diagnostic.config({
-	virtual_lines = true,
+	virtual_text = true,
 })
